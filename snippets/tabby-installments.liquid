@@ -1,0 +1,138 @@
+{%- liquid
+  assign sectionId = section.id
+  assign lang = localization.language.iso_code
+-%}
+<div id="TabbyPromo"></div>
+<script>
+  (function() {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.tabby.ai/tabby-promo.js';
+    script.async = true;
+    script.onload = () => {
+      const SUPPORTED_CURRENCIES = {
+        AED: 'AED',
+        KWD: 'KWD',
+        SAR: 'SAR',
+        BHD: 'BHD',
+        QAR: 'QAR',
+      };
+
+      // here you can describe currency aliases
+      const CURRENCY_NAME_TO_CODE_MAP = {
+        AED: SUPPORTED_CURRENCIES.AED,
+        KWD: SUPPORTED_CURRENCIES.KWD,
+        SAR: SUPPORTED_CURRENCIES.SAR,
+        BHD: SUPPORTED_CURRENCIES.BHD,
+        QAR: SUPPORTED_CURRENCIES.QAR,
+        KD: SUPPORTED_CURRENCIES.KWD,
+        SR: SUPPORTED_CURRENCIES.SAR,
+        BD: SUPPORTED_CURRENCIES.BHD,
+        Dh: SUPPORTED_CURRENCIES.AED,
+        Dhs: SUPPORTED_CURRENCIES.AED,
+      };
+
+      // here you can describe count of currency decimals in your store
+      const CURRENCY_DIGITS_COUNT = {
+        [SUPPORTED_CURRENCIES.AED]: 2,
+        [SUPPORTED_CURRENCIES.SAR]: 2,
+        [SUPPORTED_CURRENCIES.BHD]: 3,
+        [SUPPORTED_CURRENCIES.QAR]: 2,
+        [SUPPORTED_CURRENCIES.KWD]: 3,
+      };
+      
+      const priceRegExp = /\b[0-9\.,']+\b/;
+      const currencyRegExp = new RegExp(`\\b(${Object.keys(CURRENCY_NAME_TO_CODE_MAP).join('|')})\\b`);
+      const installmentsCount = 4;
+      const tabbyElementId = '#TabbyPromo';
+      const lang = '{{ lang }}';
+      const sectionId = '{{ sectionId }}';
+      // this works for the default theme, for custom themes sometimes you have to search for an price element manually
+      //const priceElement = window[`price-${sectionId}`];
+      const priceElement = document.querySelector(".money");
+
+      const initializeTabbyPromo = ({ element }) => {
+        const [layoutPrice] = element.textContent?.match(priceRegExp) || [];
+        const [layoutCurrency] = element.textContent?.match(currencyRegExp) || [];
+        const currency = CURRENCY_NAME_TO_CODE_MAP[layoutCurrency];
+        const price = layoutPrice.replace(/\D/g, '');
+      console.log("fiyat="+price+"-"+currency);
+        if (price && currency) {
+           if(currency =="AED" && lang =="en"){
+          document.querySelector('#TabbyPromo').style.display = 'block';
+          if(9 < price && price < 10001){
+             new TabbyPromo({
+                selector: tabbyElementId,
+                currency,
+                price: price ,
+                lang,
+                installmentsCount,
+                publicKey: 'yourApiKey', // specify your apiKey it should be a string
+                merchantCode: 'string', // enter the code of your Store base currency,
+                //'ksa' for SAR, 'KW' for KWD, 'BH' for BHD, 'default' for AED and others
+              });
+          }
+        }
+        } else {
+          console.warn('can not recognize currency|price promo will be closed');
+      
+          document.querySelector(tabbyElementId).style.display = 'none';
+        }
+      };
+      
+      initializeTabbyPromo({ element: priceElement });
+      
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach(mutation => {
+          if (mutation.type === 'childList') {
+            initializeTabbyPromo({ element: mutation.target });
+          }
+        });
+      });
+      const tiklama = document.querySelectorAll(".ProductForm__Variants input");
+      for (i = 0; i < tiklama.length; i++) {
+       tiklama[i].addEventListener("click", function(){
+
+         const hazirla = () => {
+           setTimeout(function(){
+         const priceElement = document.querySelector(".money");
+       initializeTabbyPromo({ element: priceElement });
+      console.log("oldu",priceElement);
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach(mutation => {
+          if (mutation.type === 'childList') {
+            initializeTabbyPromo({ element: mutation.target });
+          }
+        });
+      });
+      
+      observer.observe(priceElement, { subtree: true, childList: true });
+           iste();
+           },1500);
+       }
+       const iste = () => {
+          const priceElement = document.querySelector(".money");
+       initializeTabbyPromo({ element: priceElement });
+      console.log("oldu",priceElement);
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach(mutation => {
+          if (mutation.type === 'childList') {
+            initializeTabbyPromo({ element: mutation.target });
+          }
+        });
+      });
+      
+      observer.observe(priceElement, { subtree: true, childList: true });
+       }
+         hazirla();
+       });
+    }
+      observer.observe(priceElement, { subtree: true, childList: true });
+    };
+    document.body.appendChild(script);
+  })();
+</script>
+<style>
+  #TabbyPromo div:empty, #TabbyDialogContainer div:empty {
+    display: block;
+  }
+</style>

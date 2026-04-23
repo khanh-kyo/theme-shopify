@@ -1,0 +1,4 @@
+{%comment %}This snippet is generated and updated by Bold Memberships. any changes will be overridden when the Store Owner saves a Plan in the app.{%endcomment%}
+
+{% assign bold_memberships_salt = '0ac22753907b191d9d6c431a052194bf57a29e0b8b0b96be7953e0d46815bcf886c7c3493e1ee4f81294a2ffadb7c45932cd13f8f995d22bcdfe8a21ab6124ae' %}
+{% assign bold_memberships_hash = customer.id | append: bold_memberships_salt | md5 %}

@@ -1,0 +1,33 @@
+{% comment %}BSS B2B Login{% endcomment %}
+{% capture redirectScript %}{% render 'bsscommerce-redirect-product-page-logic', product: product, collection: collection %}{% endcapture %}{% assign redirectScript = redirectScript | strip %}{% unless redirectScript contains "Liquid error" %}{% if redirectScript != "" %} <script type="text/javascript" id="hp-behavior">const url = "https://login-to-access-page-api.bsscommerce.com/behavior"; fetch(url, { method: "POST", headers: { "Content-Type": "application/json", }, body: JSON.stringify({domain: window.Shopify.shop, events: "hp-access" }) });</script><script id="bss-redirect" type="text/javascript">if ( "{{ routes.root_url }}" != "/" && "{{ redirectScript }}".indexOf("-") === -1) {window.location.replace( "{{ routes.root_url }}" + "{{ redirectScript }}" )} else { window.location.replace("{{ redirectScript }}")}</script>{% endif %}{% endunless %}
+{% comment %}BSS B2B Login{% endcomment %}
+{% section 'product-template' %}
+<div class="elfsight-sapp-520bc184-19b5-4222-bf9b-43970ac8a157" style="display: flex; justify-content: center;"></div>
+<div class="elfsight-sapp-678458b8-cee3-4280-a916-b7ba2c39ebbe"></div>
+{% section 'slideshow1' %}
+{% section 'related-products' %}
+{% section 'product-recommendations' %}
+{% section 'recently-viewed-products' %}
+
+
+
+
+ {% include 'ZooomyMoreLikeThis' %}
+
+<!-- Snap Pixel Code -->
+<script type='text/javascript'>
+(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
+{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
+a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
+r.src=n;var u=t.getElementsByTagName(s)[0];
+u.parentNode.insertBefore(r,u);})(window,document,
+'https://sc-static.net/scevent.min.js');
+
+snaptr('init', '53932e42-9280-429d-819a-84650bdba2fa', {
+'user_email': 'alok@solitairejewels.com'
+});
+
+snaptr('track', 'VIEW_CONTENT');
+
+</script>
+<!-- End Snap Pixel Code -->

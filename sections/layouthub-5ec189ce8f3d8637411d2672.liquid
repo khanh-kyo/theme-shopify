@@ -1,0 +1,226 @@
+{% comment %}
+ LayoutHub (https://layouthub.com)
+ You SHOULD NOT modify source code in this page because
+ It is automatically generated from LayoutHub
+ {% endcomment %} 
+ <div class="lh-sections-wrapper" data-id="5ec189ce8f3d8637411d2672" data-type="page">
+<section data-layouthub="section" data-section-id="op5ogzamaro" data-section="about-us">  
+ 
+
+<section class="lh-main-page-wrapper lh-wrapper">
+ 
+       <include data-name="feature_items" data-id="1">  
+ <div class="lh-collection-wraper">
+    <div class=" lh-container">
+            <div class="lh-collection-list">
+               
+                <div class="lh-row">
+                    <div class="lh-col-md-4">
+                        <div class="lh-about-us-info">
+                            <h4 class="lh-about-us-info-sub-title"><text data-lhi="sub_title" ></text></h4>
+                            <h3 class="lh-about-us-info-title"><text data-lhi="title" ></text></h3>
+                            <p class="lh-about-us-info-description"><text data-lhi="description" >"True friends are like diamonds - bright, beautiful, valuable, and always in style."- Nicole Richie.</text></p>
+                            <p class="lh-about-us-info-link"><text data-lhi="btn_link"  data-lhi-child="a"><a data-ga-action="tracking" data-ga-label="Label button">WELCOME to SJ BLOGS</a></text></p>
+                          
+                        </div>
+                    </div>
+                    <div class="lh-col-md-5">
+                        <div class="lh-about-us-thumbnail">
+                                  <p class="lh-thumbnail-item"><text data-lhi="image_1" ><img src="https://cdn.shopify.com/s/files/1/0254/6194/8491/t/2/assets/OurValues.png?v=1579418334326" alt="About us" class="hub-img" /></text></p>
+                        </div>
+                    </div>
+                    <div class="lh-col-md-3">
+                        <div class="lh-about-us-thumbnail">
+                                <p class="lh-thumbnail-item"><text data-lhi="image_2" ><img src="https://cdn.shopify.com/s/files/1/0254/6194/8491/t/2/assets/classic-prong-eternity-rings.gif?v=15897512138" alt="About us" class="hub-img" /></text></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>  </include>
+ 
+</section><section data-layouthub="section" data-section-id="tq6aejprz8f" data-section="blog-109">  
+ 
+
+<div class="lh-blog-block">
+	<div class="lh-blog-wrapper lh-container">
+		<div class="lh-heading">
+			<h3 class="lh-title"><text data-lhi="title" >SOLITAIRE RINGS</text></h3>
+		</div>
+		<div class="lh-row">
+			{% assign current = blogs['rings'] %}
+			 
+
+			{% assign limit = 12 %}
+
+			{% for item in current.articles limit:limit%}
+			<div class="lh-item lh-col-md-6">
+				<div class="lh-blog-item">
+					<div class="lh-blog--thumbnail">
+						<a href="{{item.url}}">
+							 
+								<img src="{{ item.image | img_url: '555x370', crop: 'center' }}" alt="Image">
+							 
+						</a>
+					</div>
+					<div class="lh-blog--body">
+						<div class="lh-body--header">
+							<a class="lh-body--header__title full_text" href="{{item.url}}">{{item.title}}</a>
+						</div>
+						<div class="lh-body--meta">
+							<span class="lh-body--meta__general lh-body--meta__date">
+								<a href="{{item.url}}">{{ item.created_at | date : format : 'abbreviated_date' }}</a>
+							</span>
+							{% if item.comments_count > 0 %}
+							<span class="lh-body--meta__general lh-body--meta__comment">
+								<a href="{{item.url}}#comments">{{item.comments_count}} Comment</a>
+							</span>
+							{% endif %}
+						</div>
+						<!-- <div class="lh-body--content ">
+							{% if item.excerpt.size > 0 %}
+							<p>
+								{{ item.excerpt | strip_html | truncate : 150 }}
+							</p>
+							{% else %}
+							<p>
+								{{ item.content | strip_html | truncate : 150 }}
+							</p>
+							{% endif %}
+						</div> -->
+
+						<!-- <div class="lh-body--action">
+							<a href="{{item.url}}" class="lh-body--action__btn"></a>
+						</div> -->
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+  </section><section data-layouthub="section" data-section-id="45e9jdzlkq4" data-section="blog-10">  
+ 
+
+<div class="lh-blog-block">
+	<div class="lh-blog-wrapper lh-container">
+		<div class="lh-heading">
+			<h3 class="lh-title"><text data-lhi="title" >BRIDAL NECKLACE</text></h3>
+		</div>
+		<div class="lh-row">
+			{% assign current = blogs['necklace'] %}
+			 
+
+			{% assign limit = 12 %}
+
+			{% for item in current.articles limit:limit%}
+			<div class="lh-item lh-col-md-6">
+				<div class="lh-blog-item">
+					<div class="lh-blog--thumbnail">
+						<a href="{{item.url}}">
+							 
+								<img src="{{ item.image | img_url: '555x370', crop: 'center' }}" alt="Image">
+							 
+						</a>
+					</div>
+					<div class="lh-blog--body">
+						<div class="lh-body--header">
+							<a class="lh-body--header__title full_text" href="{{item.url}}">{{item.title}}</a>
+						</div>
+						<div class="lh-body--meta">
+							<span class="lh-body--meta__general lh-body--meta__date">
+								<a href="{{item.url}}">{{ item.created_at | date : format : 'abbreviated_date' }}</a>
+							</span>
+							{% if item.comments_count > 0 %}
+							<span class="lh-body--meta__general lh-body--meta__comment">
+								<a href="{{item.url}}#comments">{{item.comments_count}} Comment</a>
+							</span>
+							{% endif %}
+						</div>
+						<!-- <div class="lh-body--content ">
+							{% if item.excerpt.size > 0 %}
+							<p>
+								{{ item.excerpt | strip_html | truncate : 150 }}
+							</p>
+							{% else %}
+							<p>
+								{{ item.content | strip_html | truncate : 150 }}
+							</p>
+							{% endif %}
+						</div> -->
+
+						<!-- <div class="lh-body--action">
+							<a href="{{item.url}}" class="lh-body--action__btn"></a>
+						</div> -->
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+  </section><section data-layouthub="section" data-section-id="TcGPS9utsB" data-section="blog-104">  
+ 
+
+<div class="lh-blog-block">
+	<div class="lh-blog-wrapper lh-container">
+		<div class="lh-heading">
+			<h3 class="lh-title"><text data-lhi="title" >EARRINGS</text></h3>
+		</div>
+		<div class="lh-row">
+			{% assign current = blogs['diamonds'] %}
+			 
+
+			{% assign limit = 12 %}
+
+			{% for item in current.articles limit:limit%}
+			<div class="lh-item lh-col-md-6">
+				<div class="lh-blog-item">
+					<div class="lh-blog--thumbnail">
+						<a href="{{item.url}}">
+							 
+								<img src="{{ item.image | img_url: '555x370', crop: 'center' }}" alt="Image">
+							 
+						</a>
+					</div>
+					<div class="lh-blog--body">
+						<div class="lh-body--header">
+							<a class="lh-body--header__title full_text" href="{{item.url}}">{{item.title}}</a>
+						</div>
+						<div class="lh-body--meta">
+							<span class="lh-body--meta__general lh-body--meta__date">
+								<a href="{{item.url}}">{{ item.created_at | date : format : 'abbreviated_date' }}</a>
+							</span>
+							{% if item.comments_count > 0 %}
+							<span class="lh-body--meta__general lh-body--meta__comment">
+								<a href="{{item.url}}#comments">{{item.comments_count}} Comment</a>
+							</span>
+							{% endif %}
+						</div>
+						<!-- <div class="lh-body--content ">
+							{% if item.excerpt.size > 0 %}
+							<p>
+								{{ item.excerpt | strip_html | truncate : 150 }}
+							</p>
+							{% else %}
+							<p>
+								{{ item.content | strip_html | truncate : 150 }}
+							</p>
+							{% endif %}
+						</div> -->
+
+						<!-- <div class="lh-body--action">
+							<a href="{{item.url}}" class="lh-body--action__btn"></a>
+						</div> -->
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+  </section>
+</div>
+ {%schema%} 
+{"locales":{"en":{}},"name":"Blogs"}
+ {%endschema%}
